@@ -31,7 +31,7 @@ The interface is currently in Turkish. English is planned.
 ## What to expect today
 
 - ColenA is developed and tested in the QEMU emulator. Earlier builds have started on a real ThinkPad E495; the current version has not been tested on it yet.
-- It starts from a USB drive. It does not install to, or write to, the internal disk.
+- It starts from a USB drive. It does not install to, or write to, the internal disk. It reads the disk's name and partition table to list them, and has no code that writes to it.
 - There is no Wi-Fi support yet.
 - It is an early hobby project. Do not rely on it for important files.
 
@@ -44,9 +44,9 @@ The interface is currently in Turkish. English is planned.
 | Linux programs: Python, Git, GCC, GTK 3 | Works in QEMU |
 | Updates and app store through this repository | In progress |
 | Multi-core support | Works in QEMU |
-| Firefox | First experiments: the window opens, web pages are not shown yet |
-| Chromium as the engine of Wandering Wolf | First experiments done |
-| Installing to an internal NVMe or SATA disk | Planned |
+| Firefox | Pages and sound work in QEMU, not published yet |
+| Chromium as the engine of Wandering Wolf | Works in QEMU, not published yet |
+| Installing to an internal NVMe or SATA disk | In progress: disks can be listed (read-only) |
 | Graphics card driver and Wi-Fi | Planned |
 | DoReMi, ColenA's own programming language | Planned |
 | **ColenA 27**, the first public release | Planned for 2027 |
