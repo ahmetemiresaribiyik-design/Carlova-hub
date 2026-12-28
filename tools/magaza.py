@@ -24,7 +24,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 # Uygulama klasöründeki resimler: kataloğa SHA-256'ları yazılır
 RESIMLER = ("icon", "screenshot")
-ALANLAR = ("version", "author", "github", "description", "category", "license", "requires", "withdrawn")
+ALANLAR = ("version", "author", "github", "description", "category", "license", "requires", "permissions", "withdrawn")
+# Uygulama izinleri (Tasarım.md 5.5); hiçbiri gerekmiyorsa satır boş bırakılır
+IZINLER = {"internet", "files", "sound", "notifications"}
 TURLER = {".rhai": "app", ".ex": "program"}
 
 
@@ -60,6 +62,8 @@ def katalog(depo):
                 sys.exit(f"{k}: klasör, ad ya da dosya adı geçersiz")
             if tur is None or (kaynak == "community" and tur != "app"):
                 sys.exit(f"{k}: bu dosya türü burada yayınlanamaz: {dosya}")
+            if "permissions" not in a or {i.strip() for i in a["permissions"].split(",")} - IZINLER - {""}:
+                sys.exit(f"{k}: app.set'te permissions satırı yok ya da geçersiz ({', '.join(sorted(IZINLER))})")
             if ad.casefold() in adlar:
                 sys.exit(f"{k}: {ad} adı iki kez kullanılmış")
             adlar.add(ad.casefold())

@@ -6,3 +6,4 @@ description = Para atar, sonuçları sayar ve son atışları gösterir. Boşluk
 category = Games
 file = yazi-tura.ex
 license = ColenA Standard License
+permissions = sound

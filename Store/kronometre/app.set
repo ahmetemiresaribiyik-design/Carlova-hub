@@ -6,3 +6,4 @@ description = Süreyi salise hassasiyetiyle ölçer, turları listeler. Boşluk 
 category = Tools
 file = kronometre.ex
 license = ColenA Standard License
+permissions =

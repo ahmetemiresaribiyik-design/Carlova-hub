@@ -27,10 +27,18 @@ description = One sentence about what the app does.
 category = Tools
 file = My App.rhai
 license = MIT
+permissions = files, sound
 ```
 
 - `category` is one of `Tools`, `Games`, `Graphics`, `Sound`, `Education`, `Internet`, `Other`.
 - `version` uses numbers and dots, for example `1.0` or `1.2.1`.
+- `permissions` lists what the app uses, separated by commas. The store shows the list, ColenA blocks everything else, and the user can turn each one off:
+  - `internet`: web requests
+  - `files`: the user's documents, downloads, pictures, music and desktop
+  - `sound`: playing sounds
+  - `notifications`: showing notifications
+
+  Leave the value empty (`permissions =`) if the app needs none. An app can always read its own folder and keep its settings in `/Ayarlar/<app name>.set`. No permission opens system files or the settings of other apps.
 - If the app needs other apps from the catalog, add `requires = First App, Second App`.
 - `author` and `github` are public. You do not have to use your real name.
 

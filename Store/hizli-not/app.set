@@ -6,3 +6,4 @@ description = Yazdığınız satırı tarih ve saatiyle Belgeler klasöründeki 
 category = Tools
 file = hizli-not.ex
 license = ColenA Standard License
+permissions = files

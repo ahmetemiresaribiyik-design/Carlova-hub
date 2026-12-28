@@ -11,6 +11,7 @@ import sys
 
 CATEGORIES = {"Tools", "Games", "Graphics", "Sound", "Education", "Internet", "Other"}
 FIELDS = ["name", "version", "author", "github", "description", "category", "file", "license"]
+PERMISSIONS = {"internet", "files", "sound", "notifications"}
 LIMIT = 5 * 1024 * 1024
 SCREENSHOT = (1920, 1200)
 
@@ -99,6 +100,10 @@ def check_app(path, old, new, author, owner):
     except UnicodeDecodeError:
         return errors + ["app.set is not UTF-8 text"]
     errors += [f"app.set: '{f}' is missing" for f in FIELDS if not s.get(f)]
+    if "permissions" not in s:
+        errors.append("app.set: 'permissions' is missing; leave its value empty if the app needs none")
+    elif bad := {p.strip() for p in s["permissions"].split(",")} - PERMISSIONS - {""}:
+        errors.append(f"app.set: unknown permissions: {', '.join(sorted(bad))}")
     if s.get("category") and s["category"] not in CATEGORIES:
         errors.append(f"app.set: unknown category '{s['category']}'")
     if not previous and s.get("github") and s["github"].lower() != author.lower() and author != owner:
