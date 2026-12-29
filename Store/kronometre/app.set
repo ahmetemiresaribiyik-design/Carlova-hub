@@ -1,9 +1,9 @@
 name = Kronometre
 version = 2.0
-author = ColenA
+author = Carlova
 github = ahmetemiresaribiyik-design
 description = Süreyi salise hassasiyetiyle ölçer, turları listeler. Boşluk başlatır ve durdurur, T tur ekler.
 category = Tools
 file = kronometre.ex
-license = ColenA Standard License
+license = Carlova Standard License
 permissions =

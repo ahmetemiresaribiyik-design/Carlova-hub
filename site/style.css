@@ -1,7 +1,7 @@
 @font-face { font-family: "Noto Sans"; src: url(noto-sans.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Noto Sans"; src: url(noto-sans-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
-/* Horizon by day, Night in dark mode: ColenA's own wallpapers */
+/* Horizon by day, Night in dark mode: Carlova's own wallpapers */
 :root {
   --sky1: #3f7bea; --sky2: #9cc8ff; --sky3: #ffe0cc; --glow: #ffe9c4; --sun: #fff8e8;
   --h1: #9fb4f2; --h2: #6e8fe6; --h3: #3f72cf; --h4: #14508e;
@@ -81,7 +81,7 @@ dd:last-child { border: 0; }
 
 footer { max-width: 1168px; margin: 56px auto 0; padding: 20px 24px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
 
-/* The dock, with ColenA's rainbow edge */
+/* The dock, with Carlova's rainbow edge */
 .dock { position: fixed; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 7px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(10 25 70 / .28); }
 .dock::before { content: ""; position: absolute; left: 14px; right: 14px; top: -1px; height: 2px; background: linear-gradient(90deg, #ff5a6e, #ff9417, #ffd54a, #12b5a0, #3d7bff, #8b5cf6); }
 .dock a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem; padding: 9px 18px; border-radius: 11px; }

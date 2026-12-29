@@ -1,13 +1,13 @@
-// Shows the download once a ColenA release is published on GitHub.
+// Shows the download once a Carlova release is published on GitHub.
 // Until then, or if GitHub cannot be reached, the page stays as it is.
 (async function () {
-  const repo = "ahmetemiresaribiyik-design/ColenA-hub";
+  const repo = "ahmetemiresaribiyik-design/Carlova-hub";
   const answer = await fetch("https://api.github.com/repos/" + repo + "/releases?per_page=30", {
     headers: { Accept: "application/vnd.github+json" },
   });
   if (!answer.ok) return;
   // System releases are tagged v27.0; other tags hold packages
-  const file = (r) => (r.assets || []).find((a) => a.name === "colena.iso");
+  const file = (r) => (r.assets || []).find((a) => a.name === "carlova.iso");
   const r = (await answer.json()).find((r) => !r.draft && !r.prerelease && /^v\d+(\.\d+)+$/.test(r.tag_name) && file(r));
   if (!r) return;
   const iso = file(r);

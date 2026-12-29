@@ -1,4 +1,4 @@
-// Builds the app list from the same catalog ColenA reads.
+// Builds the app list from the same catalog Carlova reads.
 (async function () {
   const answer = await fetch("catalog.set", { cache: "no-cache" });
   if (!answer.ok) return;
@@ -28,8 +28,10 @@
     icon.alt = "";
     icon.width = icon.height = 56;
     icon.loading = "lazy";
+    // The signed catalog may still carry the old project name
+    const author = a.folder.startsWith("Store/") ? "Carlova" : a.author;
     const box = el("div");
-    box.append(el("h3", a.name), el("p", a.description), el("small", a.author + " · " + a.version));
+    box.append(el("h3", a.name), el("p", a.description), el("small", author + " · " + a.version));
     box.lang = "tr";
     box.className = "app";
     li.append(icon, box);

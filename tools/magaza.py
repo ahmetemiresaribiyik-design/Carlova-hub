@@ -1,7 +1,7 @@
 """Colapp Store / @bn kataloğunu hazırlar ve imzalar (Tasarım.md 8.5, 11.4).
 
     magaza.py anahtar <gizli.pem> <açık.bin>    Ed25519 anahtar çifti üretir
-    magaza.py katalog <gizli.pem> <depo>        ColenA-hub deposunun Store/ ve
+    magaza.py katalog <gizli.pem> <depo>        yayın deposunun Store/ ve
                                                 Community/ klasörlerinden kökte
                                                 catalog.set yazar ve imzalar
     magaza.py imzala <gizli.pem> <dosya>        <dosya>.sig yazar (128 hex)
@@ -46,10 +46,10 @@ def ayarlar(yol):
 
 
 def katalog(depo):
-    """Her yayında `serial` bir artar; ColenA daha eskisini kabul etmez."""
+    """Her yayında `serial` bir artar; Carlova daha eskisini kabul etmez."""
     yol = os.path.join(depo, "catalog.set")
     seri = int(ayarlar(yol)["serial"]) + 1 if os.path.exists(yol) else 1
-    metin, adlar = f"catalog = colena\nserial = {seri}\n", set()
+    metin, adlar = f"catalog = carlova\nserial = {seri}\n", set()
     for ust, kaynak in (("Store", "official"), ("Community", "community")):
         for klasor in sorted(os.listdir(os.path.join(depo, ust))):
             k = os.path.join(depo, ust, klasor)

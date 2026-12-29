@@ -54,8 +54,8 @@ def png_size(data):
     return struct.unpack(">II", data[16:24])
 
 
-def colena_program(data):
-    """A 64-bit x86 executable with no interpreter: the only kind ColenA loads as .ex."""
+def carlova_program(data):
+    """A 64-bit x86 executable with no interpreter: the only kind Carlova loads as .ex."""
     if len(data) < 64 or data[:7] != b"\x7fELF\x02\x01\x01":
         return False
     kind, machine = struct.unpack("<HH", data[16:20])
@@ -122,8 +122,8 @@ def check_app(path, old, new, author, owner):
             errors.append(f"app.set: 'file' must be a {' or '.join(kinds)} file in the app folder")
         elif program not in app:
             errors.append(f"{program} is missing")
-        elif program.endswith(".ex") and not colena_program(app[program]):
-            errors.append(f"{program} is not a ColenA program")
+        elif program.endswith(".ex") and not carlova_program(app[program]):
+            errors.append(f"{program} is not a Carlova program")
     for n, d in app.items():
         if n.endswith(".rhai"):
             try:

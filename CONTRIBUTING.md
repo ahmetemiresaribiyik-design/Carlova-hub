@@ -1,6 +1,6 @@
 # Submitting an app
 
-> ColenA has no public release yet, so you cannot test an app today.
+> Carlova has no public release yet, so you cannot test an app today.
 > These rules are published early and may change before the first release.
 
 ## 1. Create a folder
@@ -32,7 +32,7 @@ permissions = files, sound
 
 - `category` is one of `Tools`, `Games`, `Graphics`, `Sound`, `Education`, `Internet`, `Other`.
 - `version` uses numbers and dots, for example `1.0` or `1.2.1`.
-- `permissions` lists what the app uses, separated by commas. The store shows the list, ColenA blocks everything else, and the user can turn each one off:
+- `permissions` lists what the app uses, separated by commas. The store shows the list, Carlova blocks everything else, and the user can turn each one off:
   - `internet`: web requests
   - `files`: the user's documents, downloads, pictures, music and desktop
   - `sound`: playing sounds
@@ -45,7 +45,7 @@ permissions = files, sound
 ## 3. Open a pull request
 
 Send one app per pull request. An automatic check looks at the folder, then a person reviews the code.
-The app appears in ColenA only after it is approved and the catalog is signed.
+The app appears in Carlova only after it is approved and the catalog is signed.
 
 ## Rules
 
@@ -62,4 +62,4 @@ The check marks updates that come from a different account.
 ## Removing an app
 
 Open an issue. Apps that turn out to be harmful are withdrawn: they can no longer be installed,
-and ColenA stops running copies that are already installed.
+and Carlova stops running copies that are already installed.
