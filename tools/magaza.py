@@ -7,6 +7,9 @@
     magaza.py imzala <gizli.pem> <dosya>        <dosya>.sig yazar (128 hex)
     magaza.py ozet <dosya>                      SHA-256 (hex)
 
+Büyük paketin dosyası depoda durmaz, GitHub Releases'tadır: app.set'inde
+`release = <etiket>`, `size` ve `sha256` yazar (scripts/yayin-paketi.py üretir).
+
 Uygulama yayından kaldırılırken klasörü silinmez; app.set'ine
 `withdrawn = neden` satırı eklenir.
 
@@ -24,7 +27,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 # Uygulama klasöründeki resimler: kataloğa SHA-256'ları yazılır
 RESIMLER = ("icon", "screenshot")
-ALANLAR = ("version", "author", "github", "description", "category", "license", "requires", "permissions", "withdrawn")
+ALANLAR = ("version", "author", "github", "description", "category", "license", "requires", "permissions", "internet", "jit", "withdrawn")
 # Uygulama izinleri (Tasarım.md 5.5); hiçbiri gerekmiyorsa satır boş bırakılır
 IZINLER = {"internet", "files", "sound", "notifications"}
 TURLER = {".rhai": "app", ".ex": "program"}
@@ -57,20 +60,30 @@ def katalog(depo):
                 continue
             a = ayarlar(os.path.join(k, "app.set"))
             ad, dosya = a["name"], a["file"]
-            tur = TURLER.get(os.path.splitext(dosya)[1])
+            etiket = a.get("release")
+            tur = "linux" if a.get("type") == "linux" else TURLER.get(os.path.splitext(dosya)[1])
             if not re.fullmatch(r"[A-Za-z0-9-]+", klasor) or "/" in dosya or re.search(r"[\[\]/]", ad):
                 sys.exit(f"{k}: klasör, ad ya da dosya adı geçersiz")
             if tur is None or (kaynak == "community" and tur != "app"):
                 sys.exit(f"{k}: bu dosya türü burada yayınlanamaz: {dosya}")
-            if "permissions" not in a or {i.strip() for i in a["permissions"].split(",")} - IZINLER - {""}:
+            if (tur == "linux") != (etiket is not None):
+                sys.exit(f"{k}: Linux paketi Releases'tan iner, öbürleri depodan (type = linux ve release birlikte yazılır)")
+            if tur != "linux" and ("permissions" not in a or {i.strip() for i in a["permissions"].split(",")} - IZINLER - {""}):
                 sys.exit(f"{k}: app.set'te permissions satırı yok ya da geçersiz ({', '.join(sorted(IZINLER))})")
             if ad.casefold() in adlar:
                 sys.exit(f"{k}: {ad} adı iki kez kullanılmış")
             adlar.add(ad.casefold())
-            with open(os.path.join(k, dosya), "rb") as f:
-                veri = f.read()
+            if etiket is None:
+                with open(os.path.join(k, dosya), "rb") as f:
+                    veri = f.read()
+                boy, ozet = len(veri), hashlib.sha256(veri).hexdigest()
+            else:
+                boy, ozet = a.get("size", ""), a.get("sha256", "")
+                if not (re.fullmatch(r"packages-[A-Za-z0-9.-]+", etiket) and re.fullmatch(r"[A-Za-z0-9._-]+", dosya)
+                        and re.fullmatch(r"[1-9][0-9]*", boy) and re.fullmatch(r"[0-9a-f]{64}(, [0-9a-f]{64})*", ozet)):
+                    sys.exit(f"{k}: release, file, size ya da sha256 geçersiz")
             metin += f"\n[{ad}]\ntype = {tur}\nsource = {kaynak}\nfolder = {ust}/{klasor}\nfile = {dosya}\n"
-            metin += f"size = {len(veri)}\nsha256 = {hashlib.sha256(veri).hexdigest()}\n"
+            metin += f"size = {boy}\nsha256 = {ozet}\n" + (f"release = {etiket}\n" if etiket else "")
             metin += "".join(f"{x} = {a[x]}\n" for x in ALANLAR if x in a)
             for r in RESIMLER:
                 yol_r = os.path.join(k, r + ".png")

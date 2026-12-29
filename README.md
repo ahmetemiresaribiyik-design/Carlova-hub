@@ -2,8 +2,8 @@
 <h1 align="center">Carlova Hub</h1>
 <p align="center">The public home of <b>Carlova</b>, a hobby operating system written from scratch in Rust.</p>
 <p align="center">
-  <a href="https://ahmetemiresaribiyik-design.github.io/ColenA-hub/">Website</a> ·
-  <a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases">Releases</a> ·
+  <a href="https://ahmetemiresaribiyik-design.github.io/Carlova-hub/">Website</a> ·
+  <a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases">Releases</a> ·
   <a href="About/">About Carlova</a> ·
   <a href="CONTRIBUTING.md">Make an app</a>
 </p>
@@ -14,7 +14,7 @@
 |---|---|
 | ![BetaCode, the code editor](About/screenshots/betacode.png) | ![Settings](About/screenshots/settings.png) |
 
-> **Status: early development (0.5.10).** There is no public download yet.
+> **Status: early development (0.5.11).** There is no public download yet.
 > The first public release is planned as **Carlova 27**. It will appear on the Releases page and on the website.
 
 ## What's here
