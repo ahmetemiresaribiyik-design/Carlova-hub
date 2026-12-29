@@ -1,7 +1,7 @@
 // Shows the download once a Carlova release is published on GitHub.
 // Until then, or if GitHub cannot be reached, the page stays as it is.
 (async function () {
-  const repo = "ahmetemiresaribiyik-design/Carlova-hub";
+  const repo = "ahmetemiresaribiyik-design/ColenA-hub";
   const answer = await fetch("https://api.github.com/repos/" + repo + "/releases?per_page=30", {
     headers: { Accept: "application/vnd.github+json" },
   });
