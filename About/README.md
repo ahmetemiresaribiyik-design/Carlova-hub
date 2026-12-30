@@ -6,11 +6,11 @@ with open source libraries where they make sense.
 
 ## Highlights
 
-- **Its own desktop.** Windows, a dock, a searchable app menu, and light, night and dark themes.
+- **Its own desktop.** Windows, a taskbar, a searchable app menu, and light, night and dark themes.
 - **Built-in apps.** File Manager, Notepad, Paint, Calculator, Clock, Image Viewer, Sound Player, Terminal, Task Manager and Minesweeper.
 - **Settings.** Themes, wallpaper, keyboard layout, notifications, sound, power and accessibility.
 - **BetaCode.** A tabbed code editor that runs your scripts with F5.
-- **Wandering Wolf.** A tabbed web browser. Carlova 27 brings the Chromium engine, with JavaScript, modern websites and video.
+- **Wandering Cat.** A tabbed web browser. Carlova 27 brings the Chromium engine, with JavaScript, modern websites and video.
 - **Colmail.** A mail app for your existing IMAP and SMTP account.
 - **Accounts.** Each user can protect their files with a password; protected files are encrypted.
 - **Runs Linux programs.** A compatibility layer runs unmodified Linux programs, including Python, Git, curl, GCC and GTK 3 apps.
@@ -24,7 +24,7 @@ The interface is currently in Turkish. English is planned.
 | | |
 |---|---|
 | ![Files](screenshots/files.png) File Manager | ![BetaCode](screenshots/betacode.png) BetaCode |
-| ![Night theme](screenshots/night-theme.png) Night theme | ![Wandering Wolf](screenshots/wandering-wolf.png) Wandering Wolf |
+| ![Night theme](screenshots/night-theme.png) Night theme | ![Wandering Cat](screenshots/wandering-cat.png) Wandering Cat |
 | ![Paint](screenshots/paint.png) Paint | ![GCC in the terminal](screenshots/linux-gcc.png) GCC, a Linux program, in the Carlova terminal |
 | ![Settings](screenshots/settings.png) Settings | |
 
@@ -45,7 +45,7 @@ The interface is currently in Turkish. English is planned.
 | Updates and app store through this repository | In progress |
 | Multi-core support | Works in QEMU |
 | Firefox | Pages and sound work in QEMU, not published yet |
-| Chromium as the engine of Wandering Wolf | Works in QEMU, not published yet |
+| Chromium as the engine of Wandering Cat | Works in QEMU, not published yet |
 | Installing to an internal NVMe or SATA disk | In progress: disks can be listed (read-only) |
 | Graphics card driver and Wi-Fi | Planned |
 | DoReMi, Carlova's own programming language | Planned |

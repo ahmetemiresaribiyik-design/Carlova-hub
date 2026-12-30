@@ -1,4 +1,4 @@
-<p align="center"><img src="site/icon.svg" alt="" width="96" height="96"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="site/wordmark-dark.svg"><img src="site/wordmark.svg" alt="Carlova" width="330"></picture></p>
 <h1 align="center">Carlova Hub</h1>
 <p align="center">The public home of <b>Carlova</b>, a hobby operating system written from scratch in Rust.</p>
 <p align="center">

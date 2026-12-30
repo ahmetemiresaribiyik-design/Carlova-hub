@@ -28,8 +28,8 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.015em; }
 .sky { position: relative; overflow: hidden; padding: 0 24px;
   background: radial-gradient(circle at 74% 62%, var(--glow), transparent 38%), linear-gradient(var(--sky1), var(--sky2) 48%, var(--sky3) 82%); }
 .top { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: auto; padding: 20px 0; }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
-.brand img { background: #fff; border-radius: 9px; padding: 4px; }
+.brand { display: block; }
+.brand img { display: block; box-sizing: content-box; background: #fff; border-radius: 12px; padding: 7px 13px 7px 9px; }
 .langs { display: flex; background: rgb(10 25 70 / .38); border-radius: 12px; padding: 3px; }
 .langs button { font: inherit; font-size: .88rem; color: #fff; background: none; border: 0; border-radius: 9px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
 .langs [aria-pressed="true"] { background: #fff; color: #16233f; font-weight: 700; }
@@ -57,6 +57,8 @@ section { padding-top: 88px; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .shots figcaption { padding-top: 12px; color: var(--soft); }
 .shots b { display: block; color: var(--ink); font-size: 1.1rem; }
+.shots .mark { display: inline-block; width: 24px; height: 24px; margin-right: 9px; border: 0; border-radius: 0; vertical-align: -5px; }
+h2 .mark { width: 40px; height: 40px; margin-right: 12px; vertical-align: -7px; }
 .also { max-width: 46em; margin-top: 36px; }
 #store > p { max-width: 42em; }
 
