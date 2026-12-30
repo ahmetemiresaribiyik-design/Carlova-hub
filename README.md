@@ -1,6 +1,6 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="site/wordmark-dark.svg"><img src="site/wordmark.svg" alt="Carlova" width="330"></picture></p>
 <h1 align="center">Carlova Hub</h1>
-<p align="center">The public home of <b>Carlova</b>, a hobby operating system written from scratch in Rust.</p>
+<p align="center">The public home of <b>Carlova</b>, an independent operating system developed in Rust.</p>
 <p align="center">
   <a href="https://ahmetemiresaribiyik-design.github.io/Carlova-hub/">Website</a> ·
   <a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases">Releases</a> ·

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<title>Carlova OS – a hobby operating system</title>
-<meta name="description" content="Carlova is a hobby operating system for 64-bit PCs, with its own kernel, desktop and apps, written in Rust.">
+<title>Carlova OS</title>
+<meta name="description" content="Carlova is an independent operating system for 64-bit PCs, with its own kernel, desktop and applications, written in Rust.">
 <meta property="og:title" content="Carlova OS">
-<meta property="og:description" content="A hobby operating system with its own kernel, desktop and apps.">
+<meta property="og:description" content="An independent operating system with its own kernel, desktop and applications.">
 <meta property="og:image" content="https://ahmetemiresaribiyik-design.github.io/Carlova-hub/About/screenshots/menu.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="site/icon.svg" type="image/svg+xml">
@@ -17,90 +17,137 @@
 <script src="site/release.js" defer></script>
 </head>
 <body>
-<header class="sky">
-  <div class="top">
-    <a class="brand" href="./"><img src="site/wordmark.svg" alt="Carlova" width="143" height="32"></a>
-    <div class="langs" role="group" aria-label="Language / Dil">
-      <button type="button" data-set="tr" lang="tr">Türkçe</button>
-      <button type="button" data-set="en" lang="en">English</button>
-    </div>
+<header class="top"><div class="in">
+  <a class="brand" href="./"><picture><source media="(prefers-color-scheme: dark)" srcset="site/wordmark-dark.svg"><img src="site/wordmark.svg" alt="Carlova" width="161" height="36"></picture></a>
+  <nav><a href="#system"><span lang="en">System</span><span lang="tr">Sistem</span></a><a href="#apps"><span lang="en">Applications</span><span lang="tr">Uygulamalar</span></a><a href="#security"><span lang="en">Security</span><span lang="tr">Güvenlik</span></a><a href="#status"><span lang="en">Status</span><span lang="tr">Durum</span></a><a href="#get"><span lang="en">Release</span><span lang="tr">Yayın</span></a></nav>
+  <div class="langs" role="group" aria-label="Language / Dil">
+    <button type="button" data-set="tr" lang="tr" title="Türkçe">TR</button>
+    <button type="button" data-set="en" lang="en" title="English">EN</button>
   </div>
-  <div class="intro">
-    <h1><span lang="en">An operating system, built from the first line.</span><span lang="tr">İlk satırından yazılan bir işletim sistemi.</span></h1>
-    <p><span lang="en">Carlova is a hobby operating system for 64-bit PCs. It is not a Linux distribution: the kernel, the desktop and the built-in apps are its own, written in Rust.</span><span lang="tr">Carlova, 64 bit bilgisayarlar için bir hobi işletim sistemi. Bir Linux dağıtımı değil: çekirdeği, masaüstü ve uygulamaları kendisine ait, Rust ile yazılıyor.</span></p>
-    <a class="button" href="#get"><b data-soon><span lang="en">When can I try it?</span><span lang="tr">Ne zaman deneyebilirim?</span></b><b data-out hidden><span lang="en">Download</span><span lang="tr">İndir:</span> Carlova <i data-version></i></b></a>
-  </div>
-  <figure class="screen"><img src="About/screenshots/menu.png" width="1280" height="800" alt="Carlova masaüstü ve uygulama menüsü / Carlova desktop and app menu"></figure>
-  <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-    <path class="h1" d="M0 96C240 20 420 90 700 62S1180 10 1440 66V320H0Z"/>
-    <path class="h2" d="M0 150C200 190 460 96 760 138S1220 196 1440 128V320H0Z"/>
-    <path class="h3" d="M0 226C300 160 520 236 820 206S1240 168 1440 216V320H0Z"/>
-    <path class="h4" d="M0 276C260 296 560 246 860 278S1280 290 1440 262V320H0Z"/>
-  </svg>
-</header>
+</div></header>
+
+<div class="hero"><div class="in">
+  <h1><span lang="en">An independent operating system</span><span lang="tr">Bağımsız bir işletim sistemi</span></h1>
+  <p><span lang="en">Carlova is an operating system for 64-bit PCs, developed in Rust. It is not a Linux distribution: its kernel, window system and core applications are written for Carlova.</span><span lang="tr">Carlova, 64 bit bilgisayarlar için Rust ile geliştirilen bir işletim sistemidir. Linux dağıtımı değildir: çekirdeği, pencere sistemi ve temel uygulamaları Carlova için yazılmıştır.</span></p>
+  <p class="acts"><a class="button" href="#get"><b data-soon><span lang="en">Release plan</span><span lang="tr">Yayın planı</span></b><b data-out hidden><span lang="en">Download</span><span lang="tr">İndir:</span> Carlova <i data-version></i></b></a>
+  <a class="button line" href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub">GitHub</a></p>
+  <figure><img src="About/screenshots/menu.png" width="1280" height="800" alt="Carlova masaüstü ve uygulama menüsü / Carlova desktop and app menu"></figure>
+</div></div>
 
 <main>
-  <section id="apps">
-    <h2><span lang="en">What you get when it starts</span><span lang="tr">Açılınca seni bekleyenler</span></h2>
-    <div class="shots">
-      <figure><img loading="lazy" src="About/screenshots/files.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">File Manager</span><span lang="tr">Dosya Yöneticisi</span></b><span lang="en">Drag and drop, search, a recycle bin and ZIP archives. Files stay on your USB drive.</span><span lang="tr">Sürükle bırak, arama, çöp kutusu ve ZIP arşivleri. Dosyaların USB belleğinde kalır.</span></figcaption></figure>
-      <figure><img loading="lazy" src="About/screenshots/betacode.png" width="1280" height="800" alt=""><figcaption><b><img class="mark" src="site/betacode.svg" alt="" width="24" height="24">BetaCode</b><span lang="en">A tabbed code editor. Press F5 to run what you wrote.</span><span lang="tr">Sekmeli kod düzenleyici. Yazdığını F5 ile çalıştırırsın.</span></figcaption></figure>
-      <figure><img loading="lazy" src="About/screenshots/linux-gcc.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Linux programs</span><span lang="tr">Linux programları</span></b><span lang="en">A compatibility layer runs unmodified programs such as Python, Git, curl and GCC.</span><span lang="tr">Uyumluluk katmanı Python, Git, curl ve GCC gibi programları değiştirmeden çalıştırır.</span></figcaption></figure>
-      <figure><img loading="lazy" src="About/screenshots/night-theme.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Three themes</span><span lang="tr">Üç tema</span></b><span lang="en">Horizon, Night and Dark. F2 switches between them.</span><span lang="tr">Ufuk, Gece ve Koyu. F2 ile değişir.</span></figcaption></figure>
-      <figure><img loading="lazy" src="About/screenshots/settings.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Settings</span><span lang="tr">Ayarlar</span></b><span lang="en">Colors, wallpaper, keyboard layout, sound, power and accessibility in one place.</span><span lang="tr">Renkler, duvar kâğıdı, klavye düzeni, ses, güç ve erişilebilirlik tek yerde.</span></figcaption></figure>
-      <figure><img loading="lazy" src="About/screenshots/wandering-cat.png" width="1280" height="800" alt=""><figcaption><b><img class="mark" src="site/wandering-cat.svg" alt="" width="24" height="24">Wandering Cat</b><span lang="en">A tabbed web browser. Carlova 27 brings the Chromium engine, with JavaScript, modern websites and video.</span><span lang="tr">Sekmeli web tarayıcısı. Carlova 27 ile Chromium motoruna geçiyor: JavaScript, güncel siteler ve video.</span></figcaption></figure>
+  <dl class="facts in">
+    <div><dt><span lang="en">Architecture</span><span lang="tr">Mimari</span></dt><dd>x86-64</dd></div>
+    <div><dt><span lang="en">Written in</span><span lang="tr">Programlama dili</span></dt><dd>Rust</dd></div>
+    <div><dt><span lang="en">Development version</span><span lang="tr">Geliştirme sürümü</span></dt><dd id="dev">0.5.16</dd></div>
+    <div><dt><span lang="en">First public release</span><span lang="tr">İlk genel sürüm</span></dt><dd>27.0 (2027)</dd></div>
+  </dl>
+
+  <section id="system" class="in">
+    <h2><span lang="en">System</span><span lang="tr">Sistem</span></h2>
+    <div class="rows">
+      <article>
+        <a href="About/screenshots/files.png"><img loading="lazy" src="About/screenshots/files.png" width="1280" height="800" alt=""></a>
+        <div><h3><span lang="en">Desktop and files</span><span lang="tr">Masaüstü ve dosyalar</span></h3>
+        <p><span lang="en">A window manager, taskbar, searchable app menu and File Manager. Files are moved by dragging, ZIP archives open directly and deleted files can be restored from the Recycle Bin. Data is stored on the USB drive.</span><span lang="tr">Pencere yöneticisi, görev çubuğu, aranabilir uygulama menüsü ve Dosya Yöneticisi. Dosyalar sürüklenerek taşınır, ZIP arşivleri doğrudan açılır, silinenler Çöp Kutusu'ndan geri alınır. Kayıtlar USB bellekte tutulur.</span></p></div>
+      </article>
+      <article>
+        <a href="About/screenshots/linux-gcc.png"><img loading="lazy" src="About/screenshots/linux-gcc.png" width="1280" height="800" alt=""></a>
+        <div><h3><span lang="en">Linux compatibility</span><span lang="tr">Linux uyumluluğu</span></h3>
+        <p><span lang="en">The compatibility layer runs Python, Git, curl, GCC and GTK 3 programs unmodified. They use Carlova's own window system; access to the internet and the microphone requires permission.</span><span lang="tr">Uyumluluk katmanı Python, Git, curl, GCC ve GTK 3 programlarını değiştirilmeden çalıştırır. Bu programlar Carlova'nın pencere sistemini kullanır; internet ve mikrofon erişimi izne bağlıdır.</span></p></div>
+      </article>
+      <article>
+        <a href="About/screenshots/settings.png"><img loading="lazy" src="About/screenshots/settings.png" width="1280" height="800" alt=""></a>
+        <div><h3><span lang="en">Settings and accessibility</span><span lang="tr">Ayarlar ve erişilebilirlik</span></h3>
+        <p><span lang="en">Theme, scale, keyboard layout, sound, power, accounts and app permissions are managed in one window. High contrast and scaling from 100% to 200% are supported.</span><span lang="tr">Tema, ölçek, klavye düzeni, ses, güç, hesaplar ve uygulama izinleri tek pencereden yönetilir. Yüksek karşıtlık ve %100–%200 arası ölçek desteklenir.</span></p></div>
+      </article>
+      <article>
+        <a href="About/screenshots/night-theme.png"><img loading="lazy" src="About/screenshots/night-theme.png" width="1280" height="800" alt=""></a>
+        <div><h3><span lang="en">Appearance</span><span lang="tr">Görünüm</span></h3>
+        <p><span lang="en">Three themes are available: Horizon, Night and Dark. The Night theme can be enabled automatically in the evening.</span><span lang="tr">Ufuk, Gece ve Koyu olmak üzere üç tema bulunur. Gece teması akşam saatlerinde otomatik olarak etkinleştirilebilir.</span></p></div>
+      </article>
     </div>
-    <p class="also"><span lang="en">Also inside: Notepad, Paint, a calculator, a clock, an image viewer, a sound player, a minesweeper game and the Colmail mail app. The interface is in Turkish; English is planned.</span><span lang="tr">Ayrıca: Not Defteri, Paint, Hesap Makinesi, Saat, Resim Görüntüleyici, Ses Çalar, Mayın Avı ve Colmail e-posta uygulaması. Arayüz Türkçe.</span></p>
   </section>
 
-  <section id="store">
-    <h2><img class="mark" src="site/colapp-store.svg" alt="" width="40" height="40">Colapp Store</h2>
-    <p><span lang="en">Apps are installed from inside Carlova. Every package is signed, and Carlova refuses anything that has been changed.</span><span lang="tr">Uygulamalar Carlova'nın içinden yüklenir. Her paket imzalıdır, değiştirilmiş olanı Carlova yüklemez.</span></p>
+  <section id="apps" class="in">
+    <h2><span lang="en">Applications</span><span lang="tr">Uygulamalar</span></h2>
+    <div class="rows">
+      <article>
+        <a href="About/screenshots/betacode.png"><img loading="lazy" src="About/screenshots/betacode.png" width="1280" height="800" alt=""></a>
+        <div><h3><img class="mark" src="site/betacode.svg" alt="" width="36" height="36">BetaCode</h3>
+        <p><span lang="en">A tabbed code editor with syntax highlighting. It marks the line of an error and runs scripts with F5.</span><span lang="tr">Sekmeli kod düzenleyici. Söz dizimini renklendirir, hatalı satırı gösterir ve betikleri F5 ile çalıştırır.</span></p></div>
+      </article>
+      <article>
+        <a href="About/screenshots/wandering-cat.png"><img loading="lazy" src="About/screenshots/wandering-cat.png" width="1280" height="800" alt=""></a>
+        <div><h3><img class="mark" src="site/wandering-cat.svg" alt="" width="36" height="36">Wandering Cat</h3>
+        <p><span lang="en">A tabbed web browser. Carlova 27 is planned to move it to the Chromium engine, which adds JavaScript and video support.</span><span lang="tr">Sekmeli web tarayıcısı. Carlova 27 ile Chromium motoruna geçirilmesi planlanmaktadır; motor, JavaScript ve video desteği sağlayacaktır.</span></p></div>
+      </article>
+    </div>
+    <h3 class="sub"><span lang="en">Other included applications</span><span lang="tr">Sistemle gelen diğer uygulamalar</span></h3>
+    <ul class="names"><li><span lang="en">File Manager</span><span lang="tr">Dosya Yöneticisi</span></li><li><span lang="en">Notepad</span><span lang="tr">Not Defteri</span></li><li>Paint</li><li>Colmail</li><li><span lang="en">Sound Player</span><span lang="tr">Ses Çalar</span></li><li><span lang="en">Image Viewer</span><span lang="tr">Resim Görüntüleyici</span></li><li>Terminal</li><li><span lang="en">Task Manager</span><span lang="tr">Görev Yöneticisi</span></li><li><span lang="en">Calculator</span><span lang="tr">Hesap Makinesi</span></li><li><span lang="en">Clock</span><span lang="tr">Saat</span></li><li><span lang="en">Minesweeper</span><span lang="tr">Mayın Avı</span></li><li><span lang="en">Help</span><span lang="tr">Yardım</span></li></ul>
+    <p class="note"><span lang="en">The interface is in Turkish. An English interface is planned.</span><span lang="tr">Arayüz dili Türkçedir.</span></p>
+  </section>
+
+  <section id="store" class="band"><div class="in">
+    <h2><img class="mark" src="site/colapp-store.svg" alt="" width="48" height="48">Colapp Store</h2>
+    <p class="lead"><span lang="en">Carlova applications are installed through Colapp Store. The packages in the catalog are listed below.</span><span lang="tr">Carlova uygulamaları Colapp Store üzerinden yüklenir. Katalogda yer alan paketler aşağıda listelenmiştir.</span></p>
     <ul id="list" class="store"></ul>
-    <p id="fallback"><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/tree/main/Store"><span lang="en">See the apps on GitHub</span><span lang="tr">Uygulamaları GitHub'da gör</span></a></p>
-    <p><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/blob/main/CONTRIBUTING.md"><span lang="en">How to submit your own app</span><span lang="tr">Kendi uygulamanı nasıl gönderirsin (İngilizce)</span></a></p>
+    <p id="fallback"><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/tree/main/Store"><span lang="en">Packages on GitHub</span><span lang="tr">Paketler (GitHub)</span></a></p>
+    <p><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/blob/main/CONTRIBUTING.md"><span lang="en">Submitting an application</span><span lang="tr">Uygulama gönderme koşulları (İngilizce)</span></a></p>
+  </div></section>
+
+  <section id="security" class="in">
+    <h2><span lang="en">Security</span><span lang="tr">Güvenlik</span></h2>
+    <div class="four"><div><h3><span lang="en">Signed packages</span><span lang="tr">İmzalı paketler</span></h3><p><span lang="en">App and update lists are signed with a key that is kept offline. A package whose signature or SHA-256 digest does not match is not installed.</span><span lang="tr">Uygulama ve güncelleme listeleri çevrimdışı tutulan bir anahtarla imzalanır. İmzası veya SHA-256 özeti uyuşmayan paket yüklenmez.</span></p></div><div><h3><span lang="en">App permissions</span><span lang="tr">Uygulama izinleri</span></h3><p><span lang="en">Colapp Store apps declare the internet, file, sound and notification permissions they use; undeclared access is blocked. Permissions can be turned off in Settings.</span><span lang="tr">Colapp Store uygulamaları internet, dosya, ses ve bildirim izinlerini önceden bildirir; bildirilmeyen erişim engellenir. İzinler Ayarlar'dan kapatılabilir.</span></p></div><div><h3><span lang="en">Encrypted accounts</span><span lang="tr">Şifreli hesaplar</span></h3><p><span lang="en">Every account is password protected and its files are encrypted. A forgotten password requires the recovery key; if both are lost, the files cannot be restored.</span><span lang="tr">Her hesap şifreyle korunur ve dosyaları şifrelenir. Şifre unutulursa kurtarma anahtarı gerekir; ikisi birlikte kaybedilirse dosyalar geri getirilemez.</span></p></div><div><h3><span lang="en">Internal disks</span><span lang="tr">Dahili diskler</span></h3><p><span lang="en">The current version runs from a USB drive. It only lists internal disks and contains no code that writes to them.</span><span lang="tr">Güncel sürüm USB bellekten çalışır. Dahili diskleri yalnızca listeler; bu disklere yazan kod içermez.</span></p></div></div>
   </section>
 
-  <section id="get" class="get">
+  <section id="status" class="in split">
+    <div><h2><span lang="en">Development status</span><span lang="tr">Geliştirme durumu</span></h2>
+    <p class="lead"><span lang="en">Carlova is developed and tested in the QEMU emulator. Earlier versions have started on a ThinkPad E495; the current version has not yet been tested on real hardware.</span><span lang="tr">Carlova QEMU öykünücüsünde geliştirilmekte ve sınanmaktadır. Önceki sürümler bir ThinkPad E495'te başlatılmıştır; güncel sürüm gerçek donanımda henüz denenmemiştir.</span></p>
+    <p class="warn"><span lang="en"><b>Important:</b> The system is in early development and should not be used for important files.</span><span lang="tr"><b>Önemli:</b> Sistem erken geliştirme aşamasındadır. Önemli dosyalar için kullanılmamalıdır.</span></p></div>
+    <table><thead><tr><th><span lang="en">Component</span><span lang="tr">Bileşen</span></th><th><span lang="en">Status</span><span lang="tr">Durum</span></th></tr></thead><tbody>
+      <tr><td><span lang="en">Desktop, built-in apps, saving to USB</span><span lang="tr">Masaüstü, uygulamalar, USB belleğe kayıt</span></td><td class="ok"><span lang="en">Works in QEMU</span><span lang="tr">QEMU'da çalışıyor</span></td></tr>
+      <tr><td><span lang="en">Networking, HTTPS and email</span><span lang="tr">Ağ, HTTPS ve e-posta</span></td><td class="ok"><span lang="en">Works in QEMU</span><span lang="tr">QEMU'da çalışıyor</span></td></tr>
+      <tr><td><span lang="en">Linux programs: Python, Git, GCC, GTK 3</span><span lang="tr">Linux programları: Python, Git, GCC, GTK 3</span></td><td class="ok"><span lang="en">Works in QEMU</span><span lang="tr">QEMU'da çalışıyor</span></td></tr>
+      <tr><td><span lang="en">Multi-core support</span><span lang="tr">Çok çekirdekli işlemci desteği</span></td><td class="ok"><span lang="en">Works in QEMU</span><span lang="tr">QEMU'da çalışıyor</span></td></tr>
+      <tr><td><span lang="en">USB audio devices</span><span lang="tr">USB ses aygıtları</span></td><td class="ok"><span lang="en">Works in QEMU</span><span lang="tr">QEMU'da çalışıyor</span></td></tr>
+      <tr><td><span lang="en">Chromium engine</span><span lang="tr">Chromium motoru</span></td><td class="dev"><span lang="en">Works in QEMU, not published</span><span lang="tr">QEMU'da çalışıyor, yayınlanmadı</span></td></tr>
+      <tr><td>Wi-Fi</td><td class="dev"><span lang="en">Written, not tested on real hardware</span><span lang="tr">Yazıldı, gerçek donanımda denenmedi</span></td></tr>
+      <tr><td><span lang="en">Colapp Store and updates</span><span lang="tr">Colapp Store ve güncellemeler</span></td><td class="dev"><span lang="en">In development</span><span lang="tr">Geliştiriliyor</span></td></tr>
+      <tr><td><span lang="en">Installation on an internal disk</span><span lang="tr">Dahili diske kurulum</span></td><td class="dev"><span lang="en">In development</span><span lang="tr">Geliştiriliyor</span></td></tr>
+      <tr><td><span lang="en">Graphics card drivers</span><span lang="tr">Ekran kartı sürücüleri</span></td><td class="plan"><span lang="en">Planned</span><span lang="tr">Planlandı</span></td></tr>
+      <tr><td><span lang="en">DoReMi programming language</span><span lang="tr">DoReMi programlama dili</span></td><td class="plan"><span lang="en">Planned</span><span lang="tr">Planlandı</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="get" class="band"><div class="in split">
     <div id="release" hidden>
       <h2>Carlova <span data-version></span></h2>
       <p class="facts"><span lang="en" id="facts-en"></span><span lang="tr" id="facts-tr"></span></p>
       <p><a class="button strong" id="iso" href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases"><span lang="en">Download the ISO</span><span lang="tr">ISO dosyasını indir</span></a></p>
       <div class="new"><span lang="en"><ul id="new-en"></ul></span><span lang="tr"><ul id="new-tr"></ul></span></div>
-      <p><a id="notes" href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases"><span lang="en">Release notes and known problems</span><span lang="tr">Sürüm notları ve bilinen eksikler</span></a></p>
-      <h3><span lang="en">Install it</span><span lang="tr">Kurulum</span></h3>
+      <p><a id="notes" href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases"><span lang="en">Release notes and known issues</span><span lang="tr">Sürüm notları ve bilinen sorunlar</span></a></p>
+      <h3><span lang="en">Installation</span><span lang="tr">Kurulum</span></h3>
       <ol>
-        <li><span lang="en">Write <code>carlova.iso</code> to a USB drive with Rufus or balenaEtcher. <b>Everything on the USB drive is erased.</b></span><span lang="tr"><code>carlova.iso</code> dosyasını Rufus ya da balenaEtcher ile USB belleğe yaz. <b>USB bellekteki her şey silinir.</b></span></li>
-        <li><span lang="en">Back up your important files. Turn off Secure Boot in the computer's firmware settings and start from the USB drive.</span><span lang="tr">Önemli dosyalarını yedekle. Bilgisayarın BIOS/UEFI ayarlarında Secure Boot'u kapat ve USB bellekten başlat.</span></li>
-        <li><span lang="en">Follow the setup. Carlova is installed in its own partition; you can remove the USB drive afterwards.</span><span lang="tr">Kurulumu izle. Carlova kendi bölümüne kurulur; sonra USB belleği çıkarabilirsin.</span></li>
+        <li><span lang="en">Write <code>carlova.iso</code> to a USB drive with Rufus or balenaEtcher. <b>All data on the USB drive is erased.</b></span><span lang="tr"><code>carlova.iso</code> dosyası Rufus veya balenaEtcher ile USB belleğe yazılır. <b>USB bellekteki bütün veriler silinir.</b></span></li>
+        <li><span lang="en">Back up your important files. Turn off Secure Boot in the computer's firmware settings and start from the USB drive.</span><span lang="tr">Önemli dosyalar yedeklenir. BIOS/UEFI ayarlarında Secure Boot kapatılır ve bilgisayar USB bellekten başlatılır.</span></li>
+        <li><span lang="en">Complete the setup. Carlova is installed in its own partition; the USB drive can then be removed.</span><span lang="tr">Kurulum adımları tamamlanır. Carlova kendi disk bölümüne kurulur; ardından USB bellek çıkarılabilir.</span></li>
       </ol>
       <p id="sum-row" class="sum">SHA-256 <code id="sum"></code></p>
     </div>
     <div id="soon">
-      <h2><span lang="en">Coming with Carlova 27</span><span lang="tr">Carlova 27 ile gelecek</span></h2>
-      <p><span lang="en"><b>Carlova 27.0</b> is the first public release, planned for 2027. You will download it here, write it to a USB drive and install it from there.</span><span lang="tr"><b>Carlova 27.0</b> ilk herkese açık sürüm, 2027 için planlanıyor. Bu sayfadan indirip USB belleğe yazacak, oradan diske kuracaksın.</span></p>
-      <p><span lang="en">It is still in development. The list shows the goals for 27.0; some of them are not finished and may change.</span><span lang="tr">Geliştirme sürüyor. Listedekiler 27.0'ın hedefleri; bir kısmı henüz bitmedi, değişebilir.</span></p>
-      <p><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases"><span lang="en">Releases on GitHub</span><span lang="tr">GitHub'daki sürümler</span></a></p>
+      <h2>Carlova 27</h2>
+      <p class="lead"><span lang="en">Carlova 27.0 will be the first public release and is planned for 2027. The installation file will be available on this page.</span><span lang="tr">Carlova 27.0 ilk genel sürüm olacaktır ve 2027 yılı için planlanmaktadır. Kurulum dosyası bu sayfadan indirilebilecektir.</span></p>
+      <p><span lang="en">The items listed are goals for version 27.0. Some are not yet complete and may change.</span><span lang="tr">Listedeki özellikler 27.0 sürümünün hedefleridir. Bir bölümü henüz tamamlanmamıştır ve değişebilir.</span></p>
+      <p><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/releases"><span lang="en">Releases on GitHub</span><span lang="tr">Sürümler (GitHub)</span></a></p>
     </div>
-    <dl>
-      <dt><span lang="en">Where it runs</span><span lang="tr">Nerede çalışır</span></dt><dd><span lang="en">Installed on an NVMe or SATA disk, in its own partition. The USB drive is only for installing, and Carlova never writes to Windows partitions.</span><span lang="tr">NVMe ya da SATA diske, kendi bölümüne kurulur. USB bellek yalnızca kurulum içindir. Carlova Windows bölümlerine hiç yazmaz.</span></dd>
-      <dt><span lang="en">Internet</span><span lang="tr">İnternet</span></dt><dd><span lang="en">Wi-Fi on Intel and Realtek cards. Wandering Cat uses the Chromium engine, so modern websites and video work.</span><span lang="tr">Intel ve Realtek kartlarla Wi-Fi. Wandering Cat Chromium motorunu kullanır, güncel siteler ve videolar açılır.</span></dd>
-      <dt><span lang="en">Hardware</span><span lang="tr">Donanım</span></dt><dd><span lang="en">Graphics acceleration on AMD and Intel, Bluetooth keyboards, mice and headphones.</span><span lang="tr">AMD ve Intel ekran kartı hızlandırması; Bluetooth klavye, fare ve kulaklık.</span></dd>
-      <dt><span lang="en">Making apps</span><span lang="tr">Uygulama yapmak</span></dt><dd><span lang="en">DoReMi, Carlova's own programming language, next to Python, C and Rust.</span><span lang="tr">Python, C ve Rust'ın yanında Carlova'nın kendi dili DoReMi.</span></dd>
-      <dt><span lang="en">Price and license</span><span lang="tr">Ücret ve lisans</span></dt><dd><span lang="en">Free to use, closed source (Carlova Standard License).</span><span lang="tr">Ücretsiz, kapalı kaynak (Carlova Standart Lisansı).</span></dd>
-    </dl>
-  </section>
+    <dl><dt><span lang="en">Installation</span><span lang="tr">Kurulum</span></dt><dd><span lang="en">Installation on an NVMe or SATA disk, in its own partition. The USB drive is used only for setup. Windows partitions are never written to.</span><span lang="tr">NVMe veya SATA diske, kendi bölümüne kurulum. USB bellek yalnızca kurulum için kullanılır. Windows bölümlerine yazılmaz.</span></dd><dt><span lang="en">Internet</span><span lang="tr">İnternet</span></dt><dd><span lang="en">Wi-Fi on Intel and Realtek cards. Current websites and video in Wandering Cat with the Chromium engine.</span><span lang="tr">Intel ve Realtek kartlarla Wi-Fi. Chromium motorlu Wandering Cat ile güncel siteler ve video.</span></dd><dt><span lang="en">Hardware</span><span lang="tr">Donanım</span></dt><dd><span lang="en">Graphics acceleration on AMD and Intel. Bluetooth keyboards, mice and headphones.</span><span lang="tr">AMD ve Intel ekran kartlarında hızlandırma. Bluetooth klavye, fare ve kulaklık.</span></dd><dt><span lang="en">Software development</span><span lang="tr">Yazılım geliştirme</span></dt><dd><span lang="en">Support for Python, C and Rust, and DoReMi, Carlova's own language.</span><span lang="tr">Python, C ve Rust desteği; Carlova'nın kendi dili DoReMi.</span></dd><dt><span lang="en">Price and license</span><span lang="tr">Ücret ve lisans</span></dt><dd><span lang="en">Free of charge, closed source. Distributed under the Carlova Standard License.</span><span lang="tr">Ücretsiz, kapalı kaynak. Carlova Standart Lisansı ile dağıtılır.</span></dd></dl>
+  </div></section>
 </main>
 
-<footer>
-  <p><span lang="en">This site sets no cookies and does not track you. It asks GitHub for the latest release.</span><span lang="tr">Bu site çerez kullanmaz, seni izlemez. Son sürümü GitHub'a sorar.</span></p>
-  <p><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub">GitHub</a> · <a href="site/OFL.txt"><span lang="en">Font license</span><span lang="tr">Yazı tipi lisansı</span></a></p>
-</footer>
-
-<nav class="dock">
-  <a href="#apps"><span lang="en">Tour</span><span lang="tr">Tanıtım</span></a>
-  <a href="#store">Store</a>
-  <a href="#get"><span lang="en">Release</span><span lang="tr">Yayın</span></a>
-</nav>
+<footer><div class="in">
+  <p>© 2026 ahmetemiresaribiyik-design. <span lang="en">All rights reserved.</span><span lang="tr">Tüm hakları saklıdır.</span></p>
+  <p><span lang="en">This site sets no cookies and does not track visitors. Release information is retrieved from GitHub.</span><span lang="tr">Bu site çerez kullanmaz ve ziyaretçileri izlemez. Güncel sürüm bilgisi GitHub'dan alınır.</span></p>
+  <p><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub">GitHub</a><a href="https://github.com/ahmetemiresaribiyik-design/Carlova-hub/tree/main/About"><span lang="en">About the project</span><span lang="tr">Proje hakkında (İngilizce)</span></a><a href="site/OFL.txt"><span lang="en">Font license</span><span lang="tr">Yazı tipi lisansı</span></a></p>
+</div></footer>
 </body>
 </html>
