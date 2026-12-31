@@ -30,9 +30,9 @@ The interface is currently in Turkish. English is planned.
 
 ## What to expect today
 
-- Carlova is developed and tested in the QEMU emulator. Earlier builds have started on a real ThinkPad E495; the current version has not been tested on it yet.
+- Carlova is developed and tested in the QEMU emulator. Version 0.5.16 has been tested on a ThinkPad E495: startup, input devices, sound, battery, the desktop and accounts work.
 - It starts from a USB drive. It does not install to, or write to, the internal disk. It reads the disk's name and partition table to list them, and has no code that writes to it.
-- Wi-Fi support is written but has not been tested on real hardware.
+- Wi-Fi does not work yet. The driver is in development.
 - The system is in early development. It should not be used for important files.
 
 ## Roadmap
@@ -47,7 +47,7 @@ The interface is currently in Turkish. English is planned.
 | Firefox | Pages and sound work in QEMU, not published yet |
 | Chromium as the engine of Wandering Cat | Works in QEMU, not published yet |
 | Installing to an internal NVMe or SATA disk | In progress: disks can be listed (read-only) |
-| Wi-Fi | Written, not tested on real hardware |
+| Wi-Fi | In development, does not work yet |
 | Graphics card driver | Planned |
 | DoReMi, Carlova's own programming language | Planned |
 | **Carlova 27**, the first public release | Planned for 2027 |
